@@ -54,7 +54,8 @@ async function readStaffRecordsAsTournaments(): Promise<Tournament[]> {
 
 async function readMergedPublicResults(): Promise<Tournament[] | undefined> {
   const [staff, activityRecords] = await Promise.all([readStaffRecordsAsTournaments(), readActivityRecords()])
-  const staffForTop = filterStaffTournamentsForPublicTop(staff)
+  const activityTitles = new Set(activityRecords.map((a) => a.title.trim()))
+  const staffForTop = filterStaffTournamentsForPublicTop(staff, activityTitles)
   const fromActivities = mapActivitiesToTournaments(activityRecords)
   const combined = [...staffForTop, ...fromActivities]
   if (combined.length === 0) return undefined

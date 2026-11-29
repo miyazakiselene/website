@@ -6,6 +6,14 @@ import type { Tournament } from "@/lib/activity-results-types"
  */
 const STAFF_PRACTICE_SCRIM_PAREN_DATE = /^練習試合[（(]\d{1,2}\/\d{1,2}[）)]$/
 
-export function filterStaffTournamentsForPublicTop(staff: Tournament[]): Tournament[] {
-  return staff.filter((t) => !STAFF_PRACTICE_SCRIM_PAREN_DATE.test(t.name.trim()))
+export function filterStaffTournamentsForPublicTop(
+  staff: Tournament[],
+  activityTitles: ReadonlySet<string> = new Set(),
+): Tournament[] {
+  return staff.filter((t) => {
+    const name = t.name.trim()
+    if (STAFF_PRACTICE_SCRIM_PAREN_DATE.test(name)) return false
+    if (activityTitles.has(name)) return false
+    return true
+  })
 }
