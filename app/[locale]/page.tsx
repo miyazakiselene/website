@@ -1,5 +1,6 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
+import { TrialSessionBanner } from "@/components/trial-session-banner"
 import { TeamAbout } from "@/components/team-about"
 import { News } from "@/components/news"
 import { Results } from "@/components/results"
@@ -104,6 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Header />
       </ClientOnly>
       <Hero />
+      <TrialSessionBanner />
       <News initialItems={newsItems} />
       <TeamAbout galleryPhotos={teamGalleryPhotos} />
       <Results initialTournaments={initialPublicResults} />
